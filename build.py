@@ -171,10 +171,10 @@ def svg(w, h, title, desc, body, defs=""):
 # ---------- assets ----------
 
 NOW = [
+    "building FitCheck: will this LLM fine-tune fit on my GPUs?",
+    "shipped Between the Lines 0.2.2: an offline book typesetter",
     "running a human-eval study on how people catch LLM hallucinations",
     "contributing to ML infra: DeepSpeed (merged), PyTorch (open PR)",
-    "building MergeLag: predicting PR merge times from GH Archive",
-    "benchmarking PostgreSQL index strategies on 10M rows",
 ]
 
 
@@ -353,6 +353,47 @@ def cards(t):
         t.ml,
     )
 
+    # fit-check: per-GPU peak as a stacked bar inside the GPU's 15 GiB, headroom dashed
+    full, bx, by = 740, 40, 280
+    fc = T(40, 262, "per GPU, GiB · Qwen2.5-0.5B · ZeRO-2 · 2× T4", 15, t.muted)
+    fc += T(780, 262, "10.62 of 15 · fits", 15, t.ml, anchor="end")
+    fc += (
+        f'<rect class="fw" x="{bx}" y="{by}" width="{full}" height="26" rx="4" fill="none" '
+        f'stroke="{t.line}" stroke-width="1.5" stroke-dasharray="6 4"/>'
+    )
+    x = bx
+    for i, (name, gib, op) in enumerate(
+        [
+            ("weights", 0.92, 1),
+            ("optimizer", 2.76, 0.75),
+            ("activations", 2.63, 0.55),
+            ("logits+loss", 4.07, 0.38),
+            ("", 0.24, 0.2),  # overhead: too thin to label
+        ]
+    ):
+        w = full * gib / 15
+        fc += f'<rect x="{x:.1f}" y="{by}" width="{w:.1f}" height="26" fill="{t.ml}" fill-opacity="{op}"/>'
+        if name:
+            fc += T(x, 328 + 20 * (i % 2), f"{name} {gib}", 13, t.muted)
+        x += w
+    fc += T(40, 384, "within 2% of measured peak on 33 of 35 T4 runs", 15, t.muted)
+    fc += T(
+        40, 408, "reads config + safetensors headers · no weight download", 15, t.muted
+    )
+
+    btl = kv(
+        t,
+        [
+            ("typesetting", "Knuth–Plass line breaking · hyphenation"),
+            ("exports", "print PDF · PDF/X-1a · EPUB · large print"),
+            ("privacy", "no account · no telemetry · no network"),
+            ("checks", "every EPUB passes EPUBCheck in CI"),
+            ("platforms", "macOS · Windows · Linux"),
+        ],
+        262,
+        t.fe,
+    )
+
     # mergelag: built stages solid with data flowing between them; planned stages dashed
     ml = ""
     stages = [
@@ -404,7 +445,9 @@ def cards(t):
         qpl += T(40, y + 13, label, 16, t.fg) + T(
             bx + w + 12, y + 13, f"{ms}", 16, t.fg
         )
-        bars += "" if i else f'<rect x="{bx}" y="{y}" width="{w:.0f}" height="16" rx="3"/>'
+        bars += (
+            "" if i else f'<rect x="{bx}" y="{y}" width="{w:.0f}" height="16" rx="3"/>'
+        )
         qpl += f'<rect x="{bx}" y="{y}" width="{w:.0f}" height="16" rx="3" fill="{c}"/>'
     qpl += (
         f'<g clip-path="url(#bars)"><rect class="sh" x="{bx - 160}" y="280" width="120" height="24" '
@@ -452,6 +495,40 @@ def cards(t):
     rh += T(40, 412, "hybrid logical clock + last-write-wins merge", 15, t.muted)
 
     return {
+        "fit-check": card(
+            t,
+            "fit-check",
+            "ML · INFRA",
+            t.ml,
+            "phase 5 · active",
+            (
+                "Predicts whether fine-tuning a Hugging Face LLM",
+                "fits on your GPUs, and where the memory goes.",
+            ),
+            ["python", "pytorch", "deepspeed", "vllm", "safetensors"],
+            fc,
+            "FitCheck (in development): predicts whether fine-tuning a Hugging Face LLM fits on your GPUs, shows "
+            "where the memory goes and writes a DeepSpeed config for the cheapest setup that fits. Example: "
+            "Qwen2.5-0.5B with ZeRO-2 on two T4s needs 10.62 of 15 GiB per GPU. Within 2% of measured peak memory "
+            "on 33 of 35 runs; reads only the config and safetensors headers, never the weights.",
+            live=True,
+        ),
+        "between-the-lines": card(
+            t,
+            "between-the-lines",
+            "DESKTOP · TYPESETTING",
+            t.fe,
+            "v0.2.2",
+            (
+                "Offline book formatter for indie writers: from",
+                "manuscript to print-ready PDF and EPUB, free.",
+            ),
+            ["rust", "tauri", "react", "typescript"],
+            btl,
+            "Between the Lines (v0.2.2): free, offline desktop app that turns a manuscript into a print-ready PDF "
+            "and store-ready EPUBs. Knuth–Plass line breaking and hyphenation; exports print PDF, PDF/X-1a, EPUB "
+            "and large print; no account, telemetry or network requests; every EPUB passes EPUBCheck in CI.",
+        ),
         "hallucination-hunter": card(
             t,
             "hallucination-hunter",
@@ -594,7 +671,7 @@ def stack(t):
         (
             "languages",
             t.lang,
-            ["Python", "TypeScript", "SQL", "PL/pgSQL", "JavaScript"],
+            ["Python", "TypeScript", "Rust", "SQL", "PL/pgSQL", "JavaScript"],
         ),
         (
             "backend",
@@ -616,6 +693,7 @@ def stack(t):
             [
                 "PyTorch",
                 "DeepSpeed",
+                "vLLM",
                 "Hugging Face",
                 "BERT",
                 "spaCy",
@@ -650,7 +728,15 @@ def stack(t):
         (
             "frontend",
             t.fe,
-            ["React", "Vite", "Tailwind CSS", "Electron", "Capacitor", "IndexedDB"],
+            [
+                "React",
+                "Vite",
+                "Tailwind CSS",
+                "Tauri",
+                "Electron",
+                "Capacitor",
+                "IndexedDB",
+            ],
         ),
     ]
     b = S(x, 88, 17, [("$ ", t.be), ("ls --color ~/stack", t.muted)])
