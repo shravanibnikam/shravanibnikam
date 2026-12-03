@@ -189,7 +189,7 @@ def hero(t):
         (
             "ml / ai",
             t.ml,
-            "NLP · BERT pipelines · LLM agents & evaluation · open-source ML infra",
+            "GPU memory modeling · DeepSpeed ZeRO · vLLM · LLM evaluation · NLP",
         ),
         (
             "data",
@@ -259,6 +259,20 @@ def stats(t):
     cells = [
         (
             t.ml,
+            "fit-check · gpu memory",
+            "33/35",
+            "runs within 2% of measured",
+            "peak GPU memory",
+        ),
+        (
+            t.be,
+            "query-plan-lab",
+            "28.4%",
+            "less query time: 10 MB",
+            "partial vs 404 MB covering",
+        ),
+        (
+            t.ml,
             "ai/ml intern · ibm",
             "−30%",
             "avg response time after",
@@ -270,20 +284,6 @@ def stats(t):
             "7k+",
             "reviews scored per aspect",
             "by a BERT pipeline",
-        ),
-        (
-            t.be,
-            "query-plan-lab",
-            "28.4%",
-            "less query time: 10 MB",
-            "partial vs 404 MB covering",
-        ),
-        (
-            t.infra,
-            "gdg cloud co-lead",
-            "200+",
-            "students taught GCP;",
-            "15 juniors mentored",
         ),
     ]
     b = ""
@@ -298,10 +298,10 @@ def stats(t):
         W,
         H,
         "Highlights",
-        "30% lower average response time after rebuilding intent classification (AI/ML intern, IBM SkillsBuild). "
-        "7k+ reviews scored per aspect by a BERT pipeline (IRJMETS paper). "
+        "33 of 35 fine-tuning runs predicted within 2% of measured peak GPU memory (fit-check). "
         "28.4% less query time from a 10 MB partial index versus a 404 MB covering index (query-plan-lab). "
-        "200+ students taught GCP and 15 juniors mentored (GDG Cloud Co-Lead).",
+        "30% lower average response time after rebuilding intent classification (AI/ML intern, IBM SkillsBuild). "
+        "7k+ reviews scored per aspect by a BERT pipeline (IRJMETS paper).",
         b,
     )
 
