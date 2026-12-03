@@ -583,14 +583,14 @@ def cards(t):
             "rhea",
             "BACKEND · SYNC",
             t.be,
-            "live",
+            "closed beta",
             (
                 "Local-first cycle tracker with partner sharing.",
                 "Offline edits on two devices converge to one log.",
             ),
             ["react", "typescript", "supabase", "indexeddb"],
             rh,
-            "Rhea: local-first cycle tracker with partner sharing. Edits made offline on two devices converge "
+            "Rhea (closed beta): local-first cycle tracker with partner sharing. Edits made offline on two devices converge "
             "through a hybrid logical clock and a last-write-wins merge.",
             live=True,
         ),
